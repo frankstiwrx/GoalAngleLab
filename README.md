@@ -46,3 +46,10 @@ The rush limit sets the maximum travel distance from the goal center in metres. 
 W/S avançam e recuam, A/D deslocam lateralmente e Espaço chuta. O movimento funciona durante o chute, com velocidade ajustável e diagonais normalizadas. WASD interrompe a saída automática. No modo manual, o limite de saída restringe a profundidade (eixo Y), não o deslocamento lateral. A separação mínima de 0,65 m é mantida. A colisão considera o movimento relativo da bola e do goleiro.
 
 WASD moves the goalkeeper, Space shoots. Manual movement works during shots, with adjustable speed and normalized diagonals. The rush limit caps forward depth in manual mode.
+
+
+## v1.1.3 — Mobile UX
+
+Barra fixa de ações no celular (Chutar, Simular saída, Reiniciar), campo compacto e suporte à área segura da tela. Desktop e JavaScript preservados. Instalação: substituir index.html e README.md.
+
+Fixed mobile action bar, compact pitch and safe-area support. Desktop and game logic unchanged.

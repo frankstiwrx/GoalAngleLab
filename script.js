@@ -6,12 +6,13 @@ const [advance,lateral,depth,reach] = controls;
 const scale=35, X=x=>380+x*scale, Y=y=>70+y*scale;
 const degrees=r=>r*180/Math.PI;
 let timer=null, shot=null, frame=null, goals=0, saves=0, misses=0;
-const aim=$('aim');
+const aim=$('aim'), limit=$('limit');
+function syncLimit(){const max=Math.max(0,Math.floor((Math.hypot(+lateral.value,+depth.value)-.65)*100+1e-8)/100); const wasFull=+limit.value>=+limit.max-.001; limit.max=max.toFixed(2); if(wasFull)limit.value=limit.max; else limit.value=Math.min(+limit.value,max);}
 function scoreboard(){const n=goals+saves+misses;$('score').textContent=`Gols: ${goals} · Defesas: ${saves} · Fora: ${misses} · Aproveitamento: ${n?Math.round(goals/n*100):0}%`;}
 // All coordinates are in metres; the goal line is y = 0.
-function geometry(ax,ay,width,progress){
+function geometry(ax,ay,width,progress,maxTravel=+limit.value){
   const initial=Math.hypot(ax,ay), r=width/2;
-  const t=progress*Math.max(0,1-.65/initial);
+  const t=progress*Math.min(Math.max(0,initial-.65),Math.max(0,maxTravel))/initial;
   const gx=ax*t, gy=ay*t, d=Math.hypot(ax-gx,ay-gy);
   const left=Math.atan2(-3.66-ax,ay), right=Math.atan2(3.66-ax,ay);
   const center=Math.atan2(gx-ax,ay-gy);
@@ -47,13 +48,14 @@ function render(){
  $('aimOut').textContent=target.toFixed(2)+' m';
  text('GOLEIRO',gx,gy-.55,'#b8dcff');text('ATACANTE',ax,ay+.85);text('GOL · 7,32 m',0,-1.2);text('Pequena área · 5,5 m',-5.7,5.15,'#d0e6d5');
  $('distance').textContent=d.toFixed(2)+' m';$('free').textContent=degrees(free).toFixed(1)+'°';$('blocked').textContent=(100*blocked/total).toFixed(0)+'%';
- $('advanceOut').textContent=g.travel.toFixed(2)+' m';$('lateralOut').textContent=ax.toFixed(1)+' m';$('depthOut').textContent=ay.toFixed(1)+' m';$('reachOut').textContent=(2*r).toFixed(1)+' m';
+ $('limitOut').textContent=(+limit.value).toFixed(2)+' m';$('advanceOut').textContent=g.travel.toFixed(2)+' m';$('lateralOut').textContent=ax.toFixed(1)+' m';$('depthOut').textContent=ay.toFixed(1)+' m';$('reachOut').textContent=(2*r).toFixed(1)+' m';
  $('shadow').style.left=100*Math.max(0,Math.min(1,(lo-left)/total))+'%';$('shadow').style.width=100*blocked/total+'%';
 }
 function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Simular saída';}
-controls.forEach(el=>el.addEventListener('input',()=>{cancelShot();stop();render();}));
-$('play').addEventListener('click',()=>{if(shot?.active)return;if(timer!==null){stop();return;}cancelShot();if(+advance.value===100)advance.value=0;$('play').textContent='Ⅱ Pausar';timer=setInterval(()=>{advance.value=Math.min(100,+advance.value+1);render();if(+advance.value===100)stop();},45);});
-$('reset').addEventListener('click',()=>{cancelShot();stop();goals=saves=misses=0;scoreboard();aim.value=2.8;[0,0,5.5,1.8].forEach((v,i)=>controls[i].value=v);render();});
+controls.forEach(el=>el.addEventListener('input',()=>{cancelShot();stop();if(el===depth||el===lateral)syncLimit();render();}));
+limit.addEventListener('input',()=>{cancelShot();stop();render();});
+$('play').addEventListener('click',()=>{if(shot?.active)return;if(timer!==null){stop();return;}cancelShot();if(+limit.value===0){advance.value=0;render();return;}if(+advance.value===100)advance.value=0;$('play').textContent='Ⅱ Pausar';timer=setInterval(()=>{advance.value=Math.min(100,+advance.value+1);render();if(+advance.value===100)stop();},45);});
+$('reset').addEventListener('click',()=>{cancelShot();stop();goals=saves=misses=0;scoreboard();aim.value=2.8;[0,0,5.5,1.8].forEach((v,i)=>controls[i].value=v);syncLimit();limit.value=limit.max;render();});
 render();
 
 function cancelShot(){cancelAnimationFrame(frame);shot=null;$('shoot').disabled=false;$('result').textContent='Escolha a mira e chute!';}
@@ -62,5 +64,5 @@ function finish(result){shot.active=false;$('shoot').disabled=false;stop();if(re
 $('shoot').onclick=()=>{if(shot?.active)return;const ax=+lateral.value,ay=+depth.value,target=+aim.value;shot={x:ax,y:ay,active:true};$('shoot').disabled=true;$('result').textContent='Bola em movimento…';let last=null,progress=0;const duration=Math.hypot(target-ax,ay)/18*1000;function tick(now){if(!shot?.active)return;const dt=last===null?0:Math.min(50,now-last);last=now;progress=Math.min(1,progress+dt/duration);const x=ax+(target-ax)*progress,y=ay*(1-progress);const g=geometry(ax,ay,+reach.value,+advance.value/100);if(hitSegment(shot.x,shot.y,x,y,g)){finish('DEFENDEU!');return;}shot.x=x;shot.y=y;render();if(progress>=1){finish(Math.abs(target)<=3.66?'GOL!':'FORA!');return;}frame=requestAnimationFrame(tick);}frame=requestAnimationFrame(tick);};
 aim.oninput=()=>{if(shot?.active)return;cancelShot();render();};
 canvas.addEventListener('pointerdown',e=>{if(shot?.active)return;const rect=canvas.getBoundingClientRect();aim.value=Math.max(-5,Math.min(5,((e.clientX-rect.left)*canvas.width/rect.width-380)/scale));cancelShot();render();});
-$('penalty').onclick=()=>{cancelShot();stop();lateral.value=0;depth.value=11;advance.value=0;render();};
+$('penalty').onclick=()=>{cancelShot();stop();lateral.value=0;depth.value=11;advance.value=0;syncLimit();render();};
 scoreboard();

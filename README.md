@@ -34,3 +34,9 @@ The model uses a circular goalkeeper footprint and angular intersection with the
 Escolha a mira no campo ou no controle deslizante, inicie a saída do goleiro e chute. A bola percorre uma trajetória rasteira a 18 m/s (valor ilustrativo), com detecção de colisão por segmento contra a cobertura circular do goleiro. O placar registra gols, defesas e chutes para fora. O botão de pênalti posiciona o atacante a 11 m. A saída antecipada é uma experiência geométrica, não uma simulação das regras oficiais de pênaltis.
 
 Aim by clicking the pitch or using the slider, start the goalkeeper rush and shoot. Ground shots use segment-circle collision detection and a running scoreboard. The penalty preset places the shooter 11 m from goal. This is an illustrative model, not a rules-accurate penalty simulator.
+
+## v1.1.1 — Limite de saída / Rush limit
+
+O controle Saída máxima do goleiro define a distância máxima percorrida a partir do centro do gol, em metros. O controle de avanço representa a porcentagem desse limite. Zero mantém o goleiro na linha; o limite é ajustado à distância do atacante, preservando uma separação mínima de 0,65 m. A mira permanece inalterada.
+
+The rush limit sets the maximum travel distance from the goal center in metres. Advancement is a percentage of that limit. Zero keeps the goalkeeper on the goal line.

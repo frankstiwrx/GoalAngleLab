@@ -40,3 +40,9 @@ Aim by clicking the pitch or using the slider, start the goalkeeper rush and sho
 O controle Saída máxima do goleiro define a distância máxima percorrida a partir do centro do gol, em metros. O controle de avanço representa a porcentagem desse limite. Zero mantém o goleiro na linha; o limite é ajustado à distância do atacante, preservando uma separação mínima de 0,65 m. A mira permanece inalterada.
 
 The rush limit sets the maximum travel distance from the goal center in metres. Advancement is a percentage of that limit. Zero keeps the goalkeeper on the goal line.
+
+## v1.1.2 — Controle manual / Manual goalkeeper
+
+W/S avançam e recuam, A/D deslocam lateralmente e Espaço chuta. O movimento funciona durante o chute, com velocidade ajustável e diagonais normalizadas. WASD interrompe a saída automática. No modo manual, o limite de saída restringe a profundidade (eixo Y), não o deslocamento lateral. A separação mínima de 0,65 m é mantida. A colisão considera o movimento relativo da bola e do goleiro.
+
+WASD moves the goalkeeper, Space shoots. Manual movement works during shots, with adjustable speed and normalized diagonals. The rush limit caps forward depth in manual mode.

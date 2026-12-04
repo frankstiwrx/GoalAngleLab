@@ -1,0 +1,30 @@
+# GoalAngle Lab
+
+Interactive football geometry simulator built with vanilla JavaScript and HTML Canvas.
+
+## Português
+
+O GoalAngle Lab demonstra como a aproximação do goleiro reduz o ângulo livre de finalização. Permite ajustar a posição do atacante, o avanço e a cobertura efetiva do goleiro, com métricas em tempo real e projeção angular do gol.
+
+### Executar
+
+Abra `index.html` no navegador. Não há dependências nem etapa de build. Para publicar no GitHub Pages, envie os arquivos à raiz do repositório e selecione a branch principal em Settings > Pages.
+
+### Modelo matemático
+
+Gol de 7,32 m e pequena área de 5,5 m de profundidade. O ângulo total é calculado pela diferença entre as direções das traves (`atan2`). O goleiro é representado por um disco de raio r, cuja cobertura angular é `2 * asin(r / d)` quando a distância d é maior que r. A interseção com o ângulo do gol determina a cobertura. Quando o atacante está dentro ou sobre o disco, considera-se cobertura total. Trata-se de um modelo didático 2D, não de uma previsão de defesas.
+
+## English
+
+Explore how goalkeeper positioning reduces the available shooting angle. Adjust the attacker's position, goalkeeper advancement and effective coverage. The simulator displays distance, free shooting angle and angular coverage in real time, alongside a simplified attacker-view projection.
+
+Open `index.html` in a browser. No dependencies or build required. Deploy directly to GitHub Pages.
+
+The model uses a circular goalkeeper footprint and angular intersection with the goal. It does not account for ball height, shot speed, reaction time or body movement.
+
+## Stack
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Canvas API

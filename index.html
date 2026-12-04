@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GoalAngle Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <small>FOOTBALL / GEOMETRY LAB</small>
+        <h1>GoalAngle<span> Lab</span></h1>
+        <p>Explore a geometria do fechamento de ângulo no futebol.</p>
+      </header>
+      <section class="layout">
+        <div class="panel">
+          <canvas
+            id="pitch"
+            width="760"
+            height="570"
+            aria-label="Visão aérea do gol, atacante e goleiro"
+          ></canvas>
+          <div class="legend">
+            <span>🟡 Ângulo livre</span><span>🔴 Cobertura</span
+            ><span>🔵 Goleiro</span><span>⚪ Atacante</span>
+          </div>
+          <div class="metrics" aria-live="polite">
+            <div>
+              <small>Distância ao goleiro</small><strong id="distance"></strong>
+            </div>
+            <div><small>Ângulo livre</small><strong id="free"></strong></div>
+            <div>
+              <small>Ângulo fechado</small><strong id="blocked"></strong>
+            </div>
+          </div>
+        </div>
+        <aside class="panel">
+          <h2>Controles</h2>
+          <label
+            >Avanço do goleiro <output id="advanceOut"></output
+            ><input
+              id="advance"
+              type="range"
+              min="0"
+              max="100"
+              value="0" /></label
+          ><label
+            >Posição lateral <output id="lateralOut"></output
+            ><input
+              id="lateral"
+              type="range"
+              min="-7"
+              max="7"
+              step="0.1"
+              value="0" /></label
+          ><label
+            >Distância ao gol <output id="depthOut"></output
+            ><input
+              id="depth"
+              type="range"
+              min="2"
+              max="12"
+              step="0.1"
+              value="5.5" /></label
+          ><label
+            >Cobertura efetiva <output id="reachOut"></output
+            ><input
+              id="reach"
+              type="range"
+              min="0.5"
+              max="3"
+              step="0.1"
+              value="1.8" /></label
+          ><button id="play">▶ Simular saída</button
+          ><button id="reset" class="secondary">Reiniciar</button>
+          <h2>Campo de visão</h2>
+          <div class="vision" id="vision"><i id="shadow"></i></div>
+          <p class="muted">
+            Projeção angular do gol na perspectiva do atacante. Vermelho
+            representa a região interceptada pelo goleiro.
+          </p>
+          <p class="muted">
+            Modelo 2D simplificado: não considera altura, reflexos ou trajetória
+            da bola.
+          </p>
+        </aside>
+      </section>
+      <footer>GoalAngle Lab · JavaScript, Canvas API & geometria</footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
